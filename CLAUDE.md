@@ -161,6 +161,18 @@ das vendas. Ordem fixa: launcher → origem das vendas → modal de lead. Os CTA
 abrem o modal de captura antes de seguir pro checkout.
 
 ## DEPLOY (HostGator / cPanel Git — mesma conta das landings irmãs)
+**Deploy automático desde 2026-12-04.** `git push` na `master` dispara
+`.github/workflows/deploy.yml`, que chama a UAPI do cPanel (`VersionControl/update` = "Update from
+Remote", `VersionControlDeployment/create` = "Deploy HEAD Commit") e confere se o `index.html` no
+ar ficou igual ao do commit (até 2 min; ignora a ofuscação de e-mail da Cloudflare). Falha =
+e-mail do GitHub e run vermelho em Actions. Também roda manual (`workflow_dispatch`). Token:
+segredo de organização `CPANEL_TOKEN` da Bravo-Holding (token `github-deploy` do cPanel
+`ewertt82`). Se expirar ou for revogado, a etapa "Listar repositórios" falha: o Ewertton gera
+outro em cPanel → Segurança → Gerenciar tokens de API e atualiza o segredo. O token dá acesso à
+conta inteira: o workflow roda só em push na `master`, nunca em pull request. **Push na `master` = no
+ar**: só com OK do Ewertton. Fallback manual: cPanel → Git Version Control → "Update from Remote"
+→ "Deploy HEAD Commit".
+
 Site estático, sem build. Publicação via **cPanel Git Version Control** (cPanel
 puxa do GitHub). **SSH/shell da conta está DESLIGADO** — deploy é sempre via *pull*
 do cPanel.
